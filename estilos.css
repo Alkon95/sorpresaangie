@@ -1,0 +1,195 @@
+/* Paleta de Colores Mejorada: Rosa Palo (fff0f5), Borgoña Oscuro (6a053c), Coral Suave (ff6b6b), Dorado (ffd700) */
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: #fff0f5;
+    color: #6a053c;
+    display: flex;
+    justify-content: center;
+    /* align-items: center; ELIMINADO para permitir scroll */
+    min-height: 100vh; 
+    margin: 0;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+#container {
+    padding: 40px;
+    border-radius: 25px;
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 15px 40px rgba(106, 5, 60, 0.2);
+    
+    max-width: 550px; 
+    width: 90%;      
+    
+    margin: 20px 0; 
+    
+    position: relative;
+    transition: all 1s ease-in-out;
+}
+
+/* Estilos de los mensajes */
+.mensaje {
+    font-size: 2em;
+    font-weight: 600;
+    margin: 20px 0;
+    opacity: 0; 
+    transition: opacity 1s, transform 1s;
+}
+
+#saludo {
+    color: #ff6b6b;
+    font-size: 3em;
+    animation: fadeIn 1.5s ease-out forwards;
+}
+
+#arranquitos {
+    color: #880e4f;
+    font-size: 1.5em;
+    font-style: italic;
+}
+
+.bonitos {
+    font-size: 1.6em;
+    color: #4a148c;
+}
+
+/* 5. Parrafo con color bonito */
+#parrafo-motivacional {
+    background-color: #ffebee;
+    padding: 15px; 
+    border-radius: 15px;
+    border: 3px solid #ffc0cb;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+#parrafo-motivacional p {
+    /* CORRECCIÓN: REDUCIMOS EL TAMAÑO DE LA FUENTE para evitar el desborde */
+    font-size: 0.9em; 
+    
+    line-height: 1.6; /* Ajustamos la altura de línea ligeramente para compactar */
+    color: #333; 
+    font-weight: 400;
+    
+    text-align: center; /* Aseguramos el centrado */
+    word-break: break-word; 
+}
+
+/* Estilo del Botón Sorpresa */
+#boton-sorpresa {
+    background-color: #ffd700;
+    color: #6a053c;
+    padding: 18px 35px;
+    font-size: 1.6em;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(255, 215, 0, 0.5);
+    transition: background-color 0.3s, transform 0.1s;
+    margin-top: 40px;
+}
+
+/* ========================================================================= */
+/* MEDIA QUERIES PARA ADAPTARSE A PANTALLAS PEQUEÑAS (TELÉFONOS) */
+/* ========================================================================= */
+@media (max-width: 600px) {
+    #container {
+        padding: 20px;
+    }
+
+    /* Reducción general de fuentes para asegurar que todo quepa en la vertical */
+    .mensaje {
+        font-size: 1.5em;
+    }
+
+    #saludo {
+        font-size: 2.2em;
+    }
+    
+    .bonitos {
+        font-size: 1.3em;
+    }
+
+    #parrafo-motivacional {
+        padding: 10px;
+    }
+    
+    #boton-sorpresa {
+        font-size: 1.3em;
+        padding: 15px 25px;
+    }
+}
+
+
+/* ... (El resto del código de animaciones y fuegos artificiales sigue igual) ... */
+
+#boton-sorpresa:hover {
+    background-color: #ffc000;
+    transform: scale(1.05);
+}
+
+/* Animaciones de Entrada/Salida */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeOut {
+    to { opacity: 0; transform: translateY(10px); }
+}
+
+/* Estilos del Resultado Final (Fuegos Artificiales y Mensaje) */
+#resultado-final {
+    position: fixed; 
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.9);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 1s;
+}
+
+#mensaje-final {
+    font-size: 4em;
+    color: #ffeb3b; 
+    text-shadow: 0 0 20px #ff6e96, 0 0 30px #ff6e96; 
+    z-index: 1001; 
+    animation: pulse 1.5s infinite alternate; 
+    padding: 20px;
+    border: 5px solid #ff6e96;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+@keyframes pulse {
+    from { transform: scale(1); }
+    to { transform: scale(1.05); }
+}
+
+/* Estilos de las partículas (Fuegos Artificiales) */
+#fireworks-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.particle {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    opacity: 0;
+    animation: firework 1s ease-out forwards;
+}
+
+@keyframes firework {
+    0% { transform: translate(0, 0) scale(1); opacity: 1; }
+    100% { transform: translate(var(--x), var(--y)) scale(0.5); opacity: 0; }
+}
